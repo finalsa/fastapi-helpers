@@ -1,8 +1,8 @@
 from logging import getLogger
 from typing import Any, List
 
-from fastapi import Response, status, Request
-from orjson import dumps
+from fastapi import status, Request
+from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from .get_real_ip import get_real_ip
@@ -25,10 +25,9 @@ class IpAccessMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next) -> Any:
         ip = get_real_ip(request)
         if ip not in self.accepted_ips:
-            response = Response(
-                dumps({"status": "Access denied"}),
+            response = JSONResponse(
+                {"status": "Access denied"},
                 status.HTTP_403_FORBIDDEN,
-                media_type="application/json"
             )
         else:
             response = await call_next(request)

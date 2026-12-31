@@ -11,13 +11,12 @@ click==8.1.7
 databases==0.6.2
 exceptiongroup==1.2.0
 fastapi==0.105.0
-fastapi-better-logger==0.0.4
+fastapi-better-logger==0.0.6
 h11==0.14.0
 httpcore==1.0.2
 httpx==0.25.2
 idna==3.6
 jmespath==1.0.1
-orjson==3.9.10
 ormar==0.12.2
 pycparser==2.21
 pydantic==1.10.8

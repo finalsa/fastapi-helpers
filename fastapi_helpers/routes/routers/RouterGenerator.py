@@ -29,7 +29,6 @@ def get_router(
         model_out_type: Optional[Union[Type[BaseModel], Type[Model]]] = None,
 
 ) -> DefaultModelRouter[T]:
-    global pydantic_instances
     model_name = base_model.get_name()
 
     if model_name not in pydantic_instances:

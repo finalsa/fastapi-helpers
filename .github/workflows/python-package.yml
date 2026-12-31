@@ -12,7 +12,8 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    # Python 3.8 and 3.9 builds are unavailable on Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -43,4 +44,19 @@ jobs:
         pip install pytest-asyncio
         pip install -e .
         pytest
-        
+
+  required-status-checks:
+    name: ${{ matrix.check }}
+    needs: build
+    if: ${{ always() }}
+    permissions: {}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [Lint, Test]
+    steps:
+      - name: Require lint and tests on every Python version
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: test "$BUILD_RESULT" = success
