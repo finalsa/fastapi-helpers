@@ -65,7 +65,7 @@ setup(
         "ormar>=0.12.2",
         'pydantic>=1.10.8,<2',
         "fastapi>=0.105.0",
-        "fastapi-better-logger>=0.0.5",
+        "fastapi-better-logger>=0.0.6",
         "typing_extensions>=4.9.0",
         "watchtower>=3.0.0",
         "boto3>=1.20.3"
