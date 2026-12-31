@@ -63,7 +63,7 @@ setup(
         "argon2-cffi>=23.1.0",
         "aiosqlite>=0.19.0",
         "ormar>=0.12.2",
-        'pydantic>=1.10.8',
+        'pydantic>=1.10.8,<2',
         "fastapi>=0.105.0",
         "fastapi-better-logger>=0.0.5",
         "typing_extensions>=4.9.0",
@@ -74,7 +74,6 @@ setup(
         "postgresql": ["asyncpg", "psycopg2-binary"],
         "mysql": ["aiomysql", "pymysql"],
         "sqlite": ["aiosqlite"],
-        "orjson": ["orjson"],
     },
     classifiers=[
         "Intended Audience :: Developers",

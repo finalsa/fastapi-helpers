@@ -8,6 +8,11 @@ For installing this package:
 pip install fastapi-helpers
 ```
 
+Router and IP access responses use the standard library for compact UTF-8 JSON.
+The old `orjson` extra is no longer needed; use `fastapi-helpers` instead of
+`fastapi-helpers[orjson]`. The database extras (`sqlite`, `mysql`, `postgresql`)
+are unchanged. This package uses Pydantic v1's `BaseSettings` and Ormar model API.
+
 If you need a default settings for your app, it includes an implementation BaseSettings of pydantic.
 
 ```python

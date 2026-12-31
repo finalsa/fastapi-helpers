@@ -11,12 +11,8 @@ from ormar import Model
 from pydantic import BaseModel
 
 from fastapi_helpers.crud import BaseCrud
+from fastapi_helpers.routes._json import dumps
 from fastapi_helpers.routes.models import PaginateOptions, PaginateResult
-
-try:
-    from orjson import dumps
-except ImportError:
-    from json import dumps
 
 
 class ErrorSchema(BaseModel):
